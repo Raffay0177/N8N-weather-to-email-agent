@@ -1,0 +1,112 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4bc00a76-9f7d-47fb-899b-810e87fe1360",
+      "name": "Cron Trigger",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.openweathermap.org/data/2.5/weather?q=Islamabad&appid=6bf673de12f782146935af91c0fca093&units=metric",
+        "options": {}
+      },
+      "id": "0b19aea6-85fa-42a6-a748-8ade3db99382",
+      "name": "Get Weather",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "functionCode": "const weather = $items(\"Get Weather\", 0).json;\n\nconst message = `🌤 Weather in Islamabad: ${weather.main.temp}°C, ${weather.weather[0].description}\n\n\n\nreturn [{ json: { message } }];\n"
+      },
+      "id": "1a918249-810c-4f8c-b484-851c756bf211",
+      "name": "Format Message",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        256,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "raffay.0177@gmail.com",
+        "toEmail": "i242566@isb.nu.edu.pk",
+        "subject": "🌅 Morning Brief - Islamabad",
+        "text": "={{$json[\"message\"]}}",
+        "options": {}
+      },
+      "id": "a19d2d5b-99f8-4c3f-a840-32e10957c9e0",
+      "name": "Send Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [
+        512,
+        112
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "Sp5FMZPNXWPuKroi",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Cron Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Weather",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Weather": {
+      "main": [
+        [
+          {
+            "node": "Format Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Message": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5b012049-67cb-4265-9a57-b92a7735c0b1",
+  "meta": {
+    "instanceId": "f134a00ccc2dc3db3c3099a9d3902239c3e227c27c1c211c00175ba7a403af36"
+  },
+  "id": "sBVO9IbEcLf8gdIA",
+  "tags": []
+}
