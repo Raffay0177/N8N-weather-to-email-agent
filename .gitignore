@@ -1,4 +1,4 @@
-credentials/
 .env
+credentials/
 *.log
 node_modules/

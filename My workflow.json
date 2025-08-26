@@ -14,7 +14,7 @@
     },
     {
       "parameters": {
-        "url": "https://api.openweathermap.org/data/2.5/weather?q=Islamabad&appid=6bf673de12f782146935af91c0fca093&units=metric",
+        "url": "https://api.openweathermap.org/data/2.5/weather?q=Islamabad&appid={{$env.OPENWEATHER_API_KEY}}&units=metric",
         "options": {}
       },
       "id": "0b19aea6-85fa-42a6-a748-8ade3db99382",
